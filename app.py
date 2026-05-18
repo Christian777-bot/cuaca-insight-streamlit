@@ -305,6 +305,14 @@ def apply_css() -> None:
             font-size:.94rem;
             font-weight:600;
         }}
+        .nav-links a {{
+            color:var(--slate);
+            text-decoration:none;
+            font-weight:800;
+        }}
+        .nav-links a:hover {{
+            color:var(--ink);
+        }}
         .nav-cta {{
             background:var(--green);
             color:#001E2B;
@@ -312,6 +320,9 @@ def apply_css() -> None:
             border-radius:9999px;
             font-weight:800;
             box-shadow: rgba(0, 237, 100, .18) 0 8px 24px;
+        }}
+        .nav-links a.nav-cta {{
+            color:#001E2B;
         }}
 
         .hero-band {{
@@ -366,6 +377,9 @@ def apply_css() -> None:
             gap:12px;
             align-items:center;
             margin-top: 6px;
+        }}
+        .hero-actions a {{
+            text-decoration:none;
         }}
         .pill-primary, .pill-secondary {{
             display:inline-flex;
@@ -837,7 +851,10 @@ def render_topnav() -> None:
         <div class="topnav">
             <div class="brand"><span class="brand-mark"></span><span>CuacaInsight</span></div>
             <div class="nav-links">
-                <span>Prediksi</span><span>Rekomendasi</span><span>Evaluasi Model</span><span class="nav-cta">Coba Sekarang</span>
+                <a href="#hasil-prediksi">Prediksi</a>
+                <a href="#rekomendasi">Rekomendasi</a>
+                <a href="#performa-model">Evaluasi Model</a>
+                <a class="nav-cta" href="#hasil-prediksi">Coba Sekarang</a>
             </div>
         </div>
         """,
@@ -857,8 +874,8 @@ def render_hero() -> None:
                         Masukkan kondisi lingkungan, lalu aplikasi akan menampilkan tipe cuaca, tingkat keyakinan, alasan prediksi, dan rekomendasi aktivitas secara sederhana.
                     </div>
                     <div class="hero-actions">
-                        <span class="pill-primary">Mulai prediksi di sidebar</span>
-                        <span class="pill-secondary">Model XGBoost · Akurasi ±91%</span>
+                        <a class="pill-primary" href="#hasil-prediksi">Lihat hasil prediksi</a>
+                        <a class="pill-secondary" href="#performa-model">Model XGBoost · Akurasi ±91%</a>
                     </div>
                 </div>
                 <div class="weather-dashboard-card">
@@ -1519,6 +1536,7 @@ def main() -> None:
     insights = build_insights(user_input)
 
     render_hero()
+    st.markdown('<div id="hasil-prediksi"></div>', unsafe_allow_html=True)
 
     left, right = st.columns([1.55, 1], gap="large")
     with left:
@@ -1611,6 +1629,7 @@ def main() -> None:
         )
 
     with tab_recommendation:
+        st.markdown('<div id="rekomendasi"></div>', unsafe_allow_html=True)
         st.markdown('<div class="section-title">Rekomendasi untuk pengguna</div>', unsafe_allow_html=True)
         st.markdown(
             '<div class="section-subtitle">Saran ini dibuat supaya aplikasi terasa berguna untuk kegiatan sehari-hari, bukan hanya demo machine learning.</div>',
@@ -1637,6 +1656,7 @@ def main() -> None:
         render_batch_tools(pipeline, label_encoder, metadata)
 
     with tab_model:
+        st.markdown('<div id="performa-model"></div>', unsafe_allow_html=True)
         st.markdown('<div class="section-title">Performa model</div>', unsafe_allow_html=True)
         st.markdown(
             '<div class="section-subtitle">Angka evaluasi dibuat dalam persen supaya lebih mudah dibaca. Akurasi sekitar 91% berarti model cukup kuat untuk demo klasifikasi cuaca.</div>',
