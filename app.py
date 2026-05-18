@@ -1128,7 +1128,7 @@ def probability_chart(probability_df: pd.DataFrame) -> alt.Chart:
     color_range = [WEATHER_COPY[c]["color"] for c in WEATHER_COPY]
     return (
         alt.Chart(probability_df)
-        .mark_bar(cornerRadiusTopLeft=10, cornerRadiusTopRight=10)
+        .mark_bar()
         .encode(
             x=alt.X("Jenis Cuaca:N", sort="-y", title=None, axis=alt.Axis(labelAngle=0, labelFontSize=13, labelColor=BRAND["slate"])),
             y=alt.Y("Peluang:Q", title="Peluang (%)", scale=alt.Scale(domain=[0, 100])),
@@ -1355,7 +1355,7 @@ def confusion_matrix_chart(metrics: Dict[str, Any]) -> alt.Chart | None:
     data = pd.DataFrame(rows)
     return (
         alt.Chart(data)
-        .mark_rect(cornerRadius=4)
+        .mark_rect()
         .encode(
             x=alt.X("Prediksi:N", title="Prediksi", axis=alt.Axis(labelAngle=0)),
             y=alt.Y("Aktual:N", title="Aktual"),

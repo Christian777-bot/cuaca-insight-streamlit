@@ -53,10 +53,10 @@ app.py
 
 ## Konfigurasi Penting
 
-- `runtime.txt` memakai `python-3.11`.
+- Pilih Python `3.11` dari `Advanced settings` saat deploy Streamlit Cloud. Community Cloud tidak memakai `runtime.txt` untuk memilih versi Python.
 - `requirements.txt` sudah dikunci pada rentang versi yang cocok untuk model joblib.
 - Tidak ada API key atau secrets yang dibutuhkan.
-- Jika deploy gagal karena dependency, buka log Streamlit Cloud dan pastikan `scikit-learn` yang terpasang berada di versi `1.8.x`.
+- Jika deploy gagal karena dependency, buka log Streamlit Cloud dan pastikan Python memakai `3.11` serta `scikit-learn` yang terpasang berada di versi `1.8.x`.
 
 ## Catatan
 
