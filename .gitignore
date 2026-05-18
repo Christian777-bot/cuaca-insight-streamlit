@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.pyo
+*.log
+.env
+.venv/
+.streamlit/secrets.toml
+deploy_ready/
+.DS_Store
+.ipynb_checkpoints/
